@@ -3,22 +3,292 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Горлицы</title>
+    <meta name="theme-color" content="#14251e">
+    <title>С Новым годом!</title>
     <style>
-      html { color-scheme: dark; }
-      body { margin: 0; background: #141514; color: #f4f2eb; font: 1rem system-ui, sans-serif; }
-      main { width: min(52rem, calc(100% - 2rem)); margin: 3rem auto; }
-      h1 { margin: 0 0 1rem; font-size: clamp(1.75rem, 5vw, 3rem); }
-      video { display: block; width: 100%; aspect-ratio: 640 / 344; background: #000; }
+      :root {
+        color-scheme: light;
+        font-family: Georgia, "Times New Roman", serif;
+        color: #253621;
+        background: #14251e;
+      }
+
+      *, *::before, *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: clamp(12px, 2vw, 26px);
+        background: radial-gradient(ellipse at 50% 25%, #294334, #14251e 72%, #0e1b16);
+      }
+
+      .card {
+        --frame-inset: clamp(9px, 1.75vw, 23px);
+        --frame-gap: clamp(4px, .5vw, 7px);
+        --corner-size: clamp(82px, 18vw, 220px);
+        position: relative;
+        isolation: isolate;
+        width: min(100%, 1090px);
+        padding: clamp(24px, 2.8vw, 31px) clamp(24px, 7.1vw, 96px) clamp(26px, 3.6vw, 40px);
+        overflow: hidden;
+        border: 1px solid #f5dfad;
+        border-radius: 4px;
+        background:
+          url("assets/paper.png") repeat,
+          radial-gradient(ellipse at 50% 38%, #fff7e5 16%, #f6e8ca 76%, #ead5a8);
+        box-shadow: 0 18px 65px #0007, 0 0 0 1px #0004;
+        text-align: center;
+      }
+
+      .card::before,
+      .card::after {
+        position: absolute;
+        z-index: -2;
+        border: 1px solid #a5823e;
+        content: "";
+        pointer-events: none;
+      }
+
+      .card::before {
+        inset: var(--frame-inset);
+      }
+
+      .card::after {
+        inset: calc(var(--frame-inset) + var(--frame-gap));
+        border-color: #bfa260;
+      }
+
+      .corner {
+        position: absolute;
+        z-index: -1;
+        width: var(--corner-size);
+        height: auto;
+        pointer-events: none;
+      }
+
+      .corner--top-left {
+        top: calc(var(--frame-inset) - 8px);
+        left: calc(var(--frame-inset) - 8px);
+      }
+
+      .corner--top-right {
+        top: calc(var(--frame-inset) - 8px);
+        right: calc(var(--frame-inset) - 8px);
+        transform: scaleX(-1);
+      }
+
+      .corner--bottom-left {
+        bottom: calc(var(--frame-inset) - 6px);
+        left: calc(var(--frame-inset) - 6px);
+        width: calc(var(--corner-size) * .78);
+        transform: scaleY(-1);
+      }
+
+      .corner--bottom-right {
+        right: calc(var(--frame-inset) - 6px);
+        bottom: calc(var(--frame-inset) - 6px);
+        width: calc(var(--corner-size) * .78);
+        transform: scale(-1);
+      }
+
+      .doves {
+        display: block;
+        width: clamp(172px, 31vw, 360px);
+        height: clamp(82px, 15vw, 135px);
+        margin: 0 auto;
+        object-fit: contain;
+      }
+
+      .player {
+        position: relative;
+        width: min(100%, 688px);
+        margin: clamp(19px, 3vw, 24px) auto 0;
+        padding: clamp(4px, .7vw, 8px);
+        border: 1px solid #947039;
+        border-radius: 3px;
+        background: #26382a;
+        box-shadow: inset 0 0 0 2px #cfad66, 0 8px 23px #4d382c32;
+      }
+
+      video {
+        display: block;
+        width: 100%;
+        aspect-ratio: 80 / 43;
+        border-radius: 1px;
+        background: #121611;
+      }
+
+      .play {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(8px, 1.25vw, 13px);
+        width: 100%;
+        padding: 0;
+        border: 0;
+        border-radius: inherit;
+        background: radial-gradient(ellipse at 50% 44%, #17150e12, #17150e20 55%, #17150e57);
+        color: #fff5dc;
+        cursor: pointer;
+        font: inherit;
+      }
+
+      .play[hidden],
+      .player-error[hidden] {
+        display: none;
+      }
+
+      .play-icon {
+        display: grid;
+        place-items: center;
+        width: clamp(48px, 7.2vw, 78px);
+        aspect-ratio: 1;
+        border: 1px solid #f4d792;
+        border-radius: 50%;
+        background: #23392bed;
+        box-shadow: 0 0 0 4px #271e1699, 0 0 0 5px #f4d79280, 0 4px 18px #0007;
+      }
+
+      .play-icon::before {
+        width: 0;
+        height: 0;
+        margin-left: 4px;
+        border-top: clamp(7px, 1vw, 11px) solid transparent;
+        border-bottom: clamp(7px, 1vw, 11px) solid transparent;
+        border-left: clamp(11px, 1.5vw, 18px) solid #fff0c8;
+        content: "";
+      }
+
+      .play:hover .play-icon,
+      .play:focus-visible .play-icon {
+        background: #36523d;
+      }
+
+      .play-label {
+        padding: 4px 11px 5px;
+        border-radius: 2px;
+        background: #18251ee8;
+        font-size: clamp(.78rem, 1.35vw, .95rem);
+      }
+
+      .play:focus-visible,
+      video:focus-visible {
+        outline: 2px solid #fff0c8;
+        outline-offset: -6px;
+      }
+
+      .player-error {
+        margin: 0;
+        padding: 10px 5px;
+        color: #fff5dc;
+      }
+
+      .player-error a {
+        color: inherit;
+      }
+
+      .greeting {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(9px, 1.6vw, 20px);
+        margin: clamp(17px, 2.3vw, 23px) 0 0;
+        color: #754332;
+        font-size: clamp(.99rem, 1.65vw, 1.33rem);
+        font-style: italic;
+      }
+
+      .greeting::before,
+      .greeting::after {
+        width: 5px;
+        aspect-ratio: 1;
+        border: 1px solid #a7803c;
+        background: #d5b979;
+        transform: rotate(45deg);
+        content: "";
+      }
+
+      @media (max-width: 520px) {
+        .card {
+          --corner-size: clamp(66px, 23vw, 112px);
+          padding-inline: 22px;
+        }
+
+        .doves {
+          height: 92px;
+        }
+      }
     </style>
   </head>
   <body>
-    <main>
-      <h1 id="title">Горлицы</h1>
-      <video controls playsinline preload="metadata" aria-labelledby="title">
-        <source src="gorlitsy.mp4" type="video/mp4">
-        <a href="gorlitsy.mp4">Скачать видео</a>
-      </video>
+    <main class="card">
+      <img class="corner corner--top-left" src="assets/fir.webp" alt="">
+      <img class="corner corner--top-right" src="assets/fir.webp" alt="">
+      <img class="corner corner--bottom-left" src="assets/fir.webp" alt="">
+      <img class="corner corner--bottom-right" src="assets/fir.webp" alt="">
+
+      <img class="doves" src="assets/doves.webp" alt="">
+
+      <div class="player">
+        <video controls playsinline preload="metadata" poster="assets/poster.jpg"
+          src="gorlitsy.mp4" aria-label="Видео">
+          <a href="gorlitsy.mp4">Открыть видео</a>
+        </video>
+        <button class="play" type="button" hidden>
+          <span class="play-icon" aria-hidden="true"></span>
+          <span class="play-label">Смотреть видео</span>
+        </button>
+        <p class="player-error" role="status" hidden>
+          Не удалось воспроизвести видео. <a href="gorlitsy.mp4">Открыть файл</a>
+        </p>
+      </div>
+
+      <p class="greeting">С Новым годом!</p>
     </main>
+
+    <script>
+      const video = document.querySelector('video');
+      const playButton = document.querySelector('.play');
+      const playerError = document.querySelector('.player-error');
+
+      function showNativeControls() {
+        const restoreFocus = playButton.matches(':focus-visible');
+        video.controls = true;
+        playButton.hidden = true;
+
+        if (restoreFocus) {
+          video.focus({ preventScroll: true });
+        }
+      }
+
+      function showError() {
+        showNativeControls();
+        playerError.hidden = false;
+      }
+
+      if (video.error) {
+        showError();
+      } else if (typeof video.play === 'function') {
+        video.addEventListener('error', showError);
+        video.addEventListener('play', showNativeControls, { once: true });
+        playButton.addEventListener('click', async () => {
+          try {
+            await video.play();
+          } catch {
+            showNativeControls();
+          }
+        });
+
+        video.controls = false;
+        playButton.hidden = false;
+      }
+    </script>
   </body>
 </html>
